@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Éveillez votre esprit — Livre Gratuit</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --dark: #111111;
+    --dark2: #1a1a1a;
+    --dark3: #222222;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dark: #a07830;
+    --white: #f5f0e8;
+    --muted: #7a7060;
+    --radius: 2px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 60px;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .nav-badge {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--dark3);
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-left {
+    position: relative;
+    z-index: 2;
+    padding-right: 60px;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 30px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 30px;
+  }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin-bottom: 30px;
+  }
+
+  .hero-desc {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: #9a9080;
+    max-width: 460px;
+    margin-bottom: 50px;
+  }
+
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .btn-ad {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 36px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+    color: var(--black);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    min-width: 280px;
+  }
+
+  .btn-ad::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .btn-ad:hover::before { opacity: 1; }
+  .btn-ad:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.35); }
+  .btn-ad span { position: relative; z-index: 1; }
+
+  .btn-ad .btn-icon {
+    width: 22px;
+    height: 22px;
+    border: 2px solid rgba(0,0,0,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+  }
+
+  .btn-step {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: rgba(0,0,0,0.5);
+    font-weight: 500;
+    margin-left: 4px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-download {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 36px;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--dark3);
+    cursor: not-allowed;
+    transition: all 0.4s ease;
+    min-width: 280px;
+    overflow: hidden;
+  }
+
+  .btn-download .lock-icon {
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .btn-download .btn-text { position: relative; z-index: 1; }
+
+  .btn-download .progress-bar {
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold-dark), var(--gold));
+    width: 0%;
+    transition: width 0.6s ease;
+  }
+
+  .btn-download.active {
+    background: var(--dark2);
+    border-color: var(--gold);
+    color: var(--gold-light);
+    cursor: pointer;
+    animation: pulse-border 2s infinite;
+  }
+
+  .btn-download.active::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05), rgba(201,168,76,0.12));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .btn-download.active:hover::before { opacity: 1; }
+  .btn-download.active:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.2);
+  }
+
+  .btn-download.active .progress-bar { width: 100%; }
+
+  @keyframes pulse-border {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.3); }
+    50% { box-shadow: 0 0 0 8px rgba(201,168,76,0); }
+  }
+
+  .btn-hint {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 4px;
+    padding-left: 4px;
+    transition: all 0.3s;
+  }
+
+  .btn-hint.ready {
+    color: var(--gold);
+  }
+
+  .hero-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .book-scene {
+    position: relative;
+    width: 280px;
+    height: 380px;
+    perspective: 1200px;
+    transform-style: preserve-3d;
+  }
+
+  .book-scene:hover .book-3d { transform: rotateY(-20deg) rotateX(5deg); }
+
+  .book-3d {
+    width: 100%;
+    height: 100%;
+    transform: rotateY(-25deg) rotateX(8deg);
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+    position: relative;
+  }
+
+  .book-cover {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #1a1508 0%, #0d0d0d 40%, #1a1508 100%);
+    border-radius: 3px 8px 8px 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 30px;
+    box-shadow: 6px 6px 30px rgba(0,0,0,0.8), inset 0 0 60px rgba(201,168,76,0.03);
+    transform: translateZ(0px);
+    border: 1px solid rgba(201,168,76,0.15);
+    overflow: hidden;
+  }
+
+  .book-cover::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(201,168,76,0.12);
+    pointer-events: none;
+  }
+
+  .book-cover::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0.6;
+  }
+
+  .cover-ornament { font-size: 2.5rem; margin-bottom: 20px; opacity: 0.85; }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-align: center;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .cover-title em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+    font-size: 1.8rem;
+  }
+
+  .cover-line {
+    width: 50px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 16px auto;
+  }
+
+  .cover-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .cover-free-badge {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 2px;
+  }
+
+  .book-spine {
+    position: absolute;
+    top: 0;
+    left: -24px;
+    width: 24px;
+    height: 100%;
+    background: linear-gradient(to bottom, #2a1e08, #1a1208, #2a1e08);
+    transform: rotateY(90deg) translateZ(0px);
+    transform-origin: right;
+    border-radius: 3px 0 0 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .spine-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    opacity: 0.8;
+  }
+
+  .book-shadow {
+    position: absolute;
+    bottom: -30px;
+    left: 10%;
+    right: -10%;
+    height: 40px;
+    background: radial-gradient(ellipse, rgba(0,0,0,0.6) 0%, transparent 70%);
+    transform: scaleY(0.3);
+  }
+
+  .book-glow {
+    position: absolute;
+    inset: -40px;
+    background: radial-gradient(circle at 50% 50%, rgba(201,168,76,0.1) 0%, transparent 65%);
+    pointer-events: none;
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  .stats-bar {
+    display: flex;
+    gap: 40px;
+    padding: 30px 60px;
+    border-top: 1px solid var(--dark3);
+    border-bottom: 1px solid var(--dark3);
+    background: var(--dark);
+    animation: fadeUp 1s 0.5s ease both;
+  }
+
+  .stat { display: flex; align-items: baseline; gap: 10px; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--gold); }
+  .stat-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .stat-divider { width: 1px; height: 40px; background: var(--dark3); align-self: center; }
+
+  .section { padding: 100px 60px; }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .section-tag::before { content: ''; display: block; width: 25px; height: 1px; background: var(--gold); }
+
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; line-height: 1.1; margin-bottom: 60px; }
+  h2 em { font-style: italic; color: var(--gold); }
+
+  .chapters-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .chapter-card { background: var(--dark); padding: 36px; position: relative; overflow: hidden; transition: background 0.3s; }
+  .chapter-card:hover { background: var(--dark2); }
+  .chapter-card::before { content: ''; position: absolute; top: 0; left: 0; width: 2px; height: 0; background: var(--gold); transition: height 0.3s ease; }
+  .chapter-card:hover::before { height: 100%; }
+  .chapter-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--dark3); line-height: 1; margin-bottom: 16px; transition: color 0.3s; }
+  .chapter-card:hover .chapter-num { color: rgba(201,168,76,0.15); }
+  .chapter-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; color: var(--white); }
+  .chapter-desc { font-size: 0.8rem; line-height: 1.8; color: var(--muted); }
+
+  .testimonials { padding: 80px 60px; background: var(--dark); border-top: 1px solid var(--dark3); border-bottom: 1px solid var(--dark3); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 50px; }
+  .testimonial { padding: 36px; background: var(--black); position: relative; }
+  .testimonial::before { content: '"'; font-family: 'Playfair Display', serif; font-size: 5rem; color: var(--gold); opacity: 0.15; position: absolute; top: 10px; left: 30px; line-height: 1; }
+  .testimonial-text { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; line-height: 1.8; color: #9a9080; margin-bottom: 24px; position: relative; z-index: 1; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--dark2); border: 1px solid var(--dark3); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+  .author-name { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; color: var(--white); }
+  .author-role { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--muted); margin-top: 2px; }
+
+  .cta-section { padding: 100px 60px; text-align: center; position: relative; overflow: hidden; }
+  .cta-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%); pointer-events: none; }
+  .cta-section h2 { margin-bottom: 16px; }
+  .cta-section p { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--muted); margin-bottom: 50px; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .cta-buttons { display: flex; justify-content: center; flex-direction: column; align-items: center; gap: 14px; }
+
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); backdrop-filter: blur(8px); z-index: 999; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: var(--dark); border: 1px solid var(--dark3); width: 90%; max-width: 480px; padding: 50px; position: relative; transform: translateY(30px); transition: transform 0.4s ease; text-align: center; }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+  .modal-icon { font-size: 2.5rem; margin-bottom: 16px; }
+  .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 10px; }
+  .modal p { font-size: 0.85rem; color: var(--muted); line-height: 1.8; margin-bottom: 36px; }
+  .modal-ad-box { background: var(--black); border: 1px solid var(--dark3); padding: 30px; margin-bottom: 30px; position: relative; overflow: hidden; }
+  .ad-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .ad-content { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--white); line-height: 1.6; margin-bottom: 16px; }
+  .ad-sponsor { font-size: 0.65rem; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; }
+  .countdown-bar { position: absolute; bottom: 0; left: 0; height: 2px; background: linear-gradient(to right, var(--gold-dark), var(--gold)); width: 0%; transition: width linear; }
+  .btn-confirm { display: inline-flex; align-items: center; gap: 10px; padding: 16px 36px; background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: var(--black); font-family: 'Montserrat', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.3s; width: 100%; justify-content: center; }
+  .btn-confirm:disabled { opacity: 0.5; cursor: not-allowed; background: var(--dark2); color: var(--muted); }
+  .btn-confirm:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,168,76,0.3); }
+  .modal-close { position: absolute; top: 16px; right: 20px; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1.2rem; transition: color 0.2s; }
+  .modal-close:hover { color: var(--white); }
+
+  .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--dark2); border: 1px solid var(--gold); color: var(--gold-light); padding: 16px 28px; font-size: 0.8rem; letter-spacing: 0.1em; border-radius: 2px; z-index: 9998; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  footer { padding: 40px 60px; border-top: 1px solid var(--dark3); display: flex; align-items: center; justify-content: space-between; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1rem; letter-spacing: 0.15em; color: var(--gold); }
+  .footer-text { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--muted); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 30px; }
+    .hero { grid-template-columns: 1fr; padding: 120px 30px 60px; text-align: center; }
+    .hero-left { padding-right: 0; }
+    .hero-tag { justify-content: center; }
+    .divider { margin: 0 auto 30px; }
+    .hero-desc { margin-left: auto; margin-right: auto; }
+    .btn-group { align-items: center; }
+    .hero-right { margin-top: 60px; }
+    .stats-bar { flex-wrap: wrap; gap: 20px; padding: 30px; }
+    .section { padding: 60px 30px; }
+    .chapters-grid { grid-template-columns: 1fr; gap: 2px; }
+    .testimonials { padding: 60px 30px; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .cta-section { padding: 60px 30px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">AMORIX</div>
+  <div class="nav-badge">✦ 100% Gratuit — Sans carte de crédit</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Accès gratuit limité — Téléchargez aujourd'hui</div>
+    <h1>Le Secret <br><em>de l'Attraction</em></h1>
+    <div class="hero-subtitle">Un guide vers un pouvoir intérieur inébranlable</div>
+    <div class="divider"></div>
+    <p class="hero-desc">
+ 
+
+Le Secret de l’Attraction : L’Art de Questionner
+La séduction ne dépend pas de vos paroles, mais de vos questions. Ce guide Amorix vous apprend à créer une attraction naturelle sans forcer.
+
+L'essentiel :
+Évitez les erreurs qui brisent l'intérêt.
+
+Maîtrisez la psychologie et la stabilité émotionnelle.
+
++150 questions stratégiques pour chaque étape.
+
+Le pouvoir du silence pour marquer les esprits.
+
+Ne soyez plus un robot. Soyez l'homme confiant qui crée une expérience, pas seulement une discussion.
+    </p>
+
+    <div class="btn-group">
+      <button class="btn-ad" id="btnAd" onclick="openModal()">
+        <div class="btn-icon">1</div>
+        <span>Complétez l'annonce</span>
+        <span class="btn-step">— Étape 1 sur 2</span>
+      </button>
+
+      <button class="btn-download" id="btnDownload" disabled onclick="handleDownload()">
+        <span class="lock-icon" id="lockIcon">🔒</span>
+        <span class="btn-text" id="downloadText">Télécharger maintenant</span>
+        <div class="progress-bar" id="progressBar"></div>
+      </button>
+      <div class="btn-hint" id="btnHint">Complétez l'étape 1 pour débloquer votre téléchargement gratuit</div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="book-scene">
+      <div class="book-glow"></div>
+      <div class="book-3d">
+        <div class="book-cover">
+          <div class="cover-free-badge">GRATUIT</div>
+          <div class="cover-ornament">✦</div>
+          <div class="cover-title">Le Secret<em>de l'Attraction</em></div>
+          <div class="cover-line"></div>
+          <div class="cover-sub">Une Collection AMORIX</div>
+        </div>
+        <div class="book-spine">
+          <div class="spine-text">Le Secret de l'Attraction</div>
+        </div>
+      </div>
+      <div class="book-shadow"></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">47K+</div>
+    <div class="stat-label">Téléchargements</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <div class="stat-num">4.9</div>
+    <div class="stat-label">Note moyenne</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <div class="stat-num">7</div>
+    <div class="stat-label">Chapitres clés</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <div class="stat-num">0€</div>
+    <div class="stat-label">Votre prix</div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-tag">À l'intérieur du livre</div>
+  <h2>Des chapitres qui vous <em>transforment</em></h2>
+  <div class="chapters-grid">
+    <div class="chapter-card">
+      <div class="chapter-num">01</div>
+      <div class="chapter-title">Les erreurs qui tuent l'attraction</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">02</div>
+      <div class="chapter-title">Comment pensent les femmes ?</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">03</div>
+      <div class="chapter-title">Les questions pour briser la glace</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">04</div>
+      <div class="chapter-title">Questions pour créer de l'attraction</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">05</div>
+      <div class="chapter-title">Les questions émotionnelles</div>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">06</div>
+      <div class="chapter-title">Questions intelligentes (Niveau Expert)</div>
+    </div>
+     <div class="chapter-card">
+      <div class="chapter-num">07</div>
+      <div class="chapter-title">Comment poser les questions correctement</div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="section-tag">Ce que disent les lecteurs</div>
+  <h2>De réelles <em>transformations</em></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="testimonial-text">Ce livre est tombé exactement au bon moment. J'ai lu des centaines d'ouvrages de développement personnel — celui-ci est différent. Ce n'est pas de la théorie, c'est un plan d'action.</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">✦</div>
+        <div>
+          <div class="author-name">vector.</div>
+          <div class="author-role">Entrepreneuse, Paris</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-text">Le chapitre 3 à lui seul vaut une vie entière de thérapie. Je comprends maintenant mes propres schémas comme jamais auparavant. Je recommande vivement.</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">◆</div>
+        <div>
+          <div class="author-name">Marcus T.</div>
+          <div class="author-role">Coach de vie, Lyon</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-text">Je l'ai offert à 12 personnes. C'est gratuit, certes, mais cela vaut plus que tout ce pour quoi j'ai payé. Un vrai chef-d'œuvre de sagesse pratique.</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">★</div>
+        <div>
+          <div class="author-name">joseph R.</div>
+          <div class="author-role">Enseignante, Genève</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="section-tag" style="justify-content: center;">Votre prochaine étape</div>
+  <h2>Prêt à <em>commencer ?</em></h2>
+  <p>Ce livre est totalement gratuit. Pas d'abonnement, pas de frais cachés. Complétez simplement l'étape publicitaire et votre exemplaire vous appartient pour toujours.</p>
+  <div class="cta-buttons">
+    <button class="btn-ad" id="btnAd2" onclick="openModal()">
+      <div class="btn-icon">1</div>
+      <span>Complétez l'annonce</span>
+      <span class="btn-step">— Étape 1 sur 2</span>
+    </button>
+    <button class="btn-download" id="btnDownload2" disabled onclick="handleDownload()">
+      <span class="lock-icon" id="lockIcon2">🔒</span>
+      <span class="btn-text" id="downloadText2">Télécharger maintenant</span>
+      <div class="progress-bar" id="progressBar2"></div>
+    </button>
+    <div class="btn-hint" id="btnHint2">Complétez l'étape 1 pour débloquer votre téléchargement gratuit</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Mindshift Books</div>
+  <div class="footer-text">© 2026 · Tous droits réservés · Ressource 100% Gratuite</div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-icon">✦</div>
+    <h3>Une dernière étape rapide</h3>
+    <p>Votre livre gratuit est presque prêt ! Veuillez regarder le message de notre sponsor pour débloquer votre téléchargement. Cela permet de garder le livre gratuit pour tout le monde.</p>
+
+    <div class="modal-ad-box">
+      <div class="ad-label">✦ Message sponsorisé</div>
+      <div class="ad-content">
+        "Investissez dans votre esprit dès aujourd'hui — tout le reste suivra. Découvrez les outils et ressources qui accélèrent votre croissance."
+      </div>
+      <div class="ad-sponsor">— GrowthHQ · Votre partenaire en excellence personnelle</div>
+      <div class="countdown-bar" id="countdownBar"></div>
+    </div>
+
+    <button class="btn-confirm" id="btnConfirm" disabled onclick="confirmAd()">
+      <span id="confirmText">Veuillez patienter… <span id="countdownNum">5</span>s</span>
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  🎉 Téléchargement débloqué ! Votre livre est prêt.
+</div>
+
+<script>
+  let adCompleted = false;
+  let countdownInterval = null;
+
+  function openModal() {
+    if (adCompleted) return;
+    
+    window.open("https://smrturl.co/07e69de", "_blank");
+
+    document.getElementById('modalOverlay').classList.add('open');
+    startCountdown();
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    if (countdownInterval) clearInterval(countdownInterval);
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function startCountdown() {
+    const bar = document.getElementById('countdownBar');
+    const numEl = document.getElementById('countdownNum');
+    const btn = document.getElementById('btnConfirm');
+    const confirmText = document.getElementById('confirmText');
+
+    let seconds = 5;
+    numEl.textContent = seconds;
+    bar.style.transition = 'none';
+    bar.style.width = '0%';
+
+    setTimeout(() => {
+      bar.style.transition = `width ${seconds}s linear`;
+      bar.style.width = '100%';
+    }, 50);
+
+    countdownInterval = setInterval(() => {
+      seconds--;
+      if (numEl) numEl.textContent = seconds;
+      if (seconds <= 0) {
+        clearInterval(countdownInterval);
+        btn.disabled = false;
+        confirmText.innerHTML = '✓ J\'ai vu l\'annonce — Débloquer mon livre';
+      }
+    }, 1000);
+  }
+
+  function confirmAd() {
+    adCompleted = true;
+    closeModal();
+    activateDownloadButtons();
+    showToast();
+  }
+
+  function activateDownloadButtons() {
+    [1, 2].forEach(i => {
+      const suffix = i === 1 ? '' : '2';
+      const dl = document.getElementById('btnDownload' + suffix);
+      dl.classList.add('active');
+      dl.disabled = false;
+      document.getElementById('lockIcon' + suffix).textContent = '📥';
+      document.getElementById('downloadText' + suffix).textContent = 'Télécharger — C\'est gratuit !';
+      document.getElementById('progressBar' + suffix).style.width = '100%';
+      document.getElementById('btnHint' + suffix).textContent = '✦ Votre téléchargement est prêt — cliquez pour obtenir votre livre !';
+      document.getElementById('btnHint' + suffix).classList.add('ready');
+    });
+
+    document.getElementById('btnAd').style.opacity = '0.4';
+    document.getElementById('btnAd').style.cursor = 'default';
+    document.getElementById('btnAd2').style.opacity = '0.4';
+    document.getElementById('btnAd2').style.cursor = 'default';
+  }
+
+  function showToast() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  function handleDownload() {
+    if (!adCompleted) return;
+    
+    // --- CONFIGURATION DU TÉLÉCHARGEMENT ---
+    const fileUrl = 'https://www.mediafire.com/file/8rnabvprevhguq6/Blue+and+Gold+Illustrated+Stars+eBook+(1)_260325_210617.pdf/file'; // REMPLACEZ PAR LE LIEN DE VOTRE FICHIER PDF
+    const fileName = 'Amorix_Le_Secret_de_l_Attraction.pdf';
+
+    const link = document.createElement('a');
+    link.href = fileUrl;
+    link.download = fileName;
+    link.target = "_blank"; 
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    alert("Le téléchargement de votre livre commence...");
+  }
+</script>
+</body>
+</html>
